@@ -2,8 +2,18 @@
   "compileOnSave": true,
   "compilerOptions": {
     "module": "nodenext",
-    "target": "ES2024",
+    "target": "es2025",
     "types": [ "node" ],
+    "lib": [
+      "ES2025",
+      "ESNext.Array",
+      "ESNext.Collection",
+      "ESNext.Error",
+      "ESNext.Iterator",
+      "ESNext.Temporal",
+      "ESNext.TypedArrays"
+    ],
+
     "strict": true,
     "composite": true,
     "declarationMap": true,
@@ -24,14 +34,6 @@
     "sourceMap": true,
     "verbatimModuleSyntax": true,
     "allowJs": true,
-    "lib": [
-      "es2024",
-      "ESNext.Array",
-      "ESNext.Collection",
-      "ESNext.Error",
-      "ESNext.Iterator",
-      "ESNext.Promise"
-    ],
     "outDir": ".tsout"
   },
   "exclude": [
