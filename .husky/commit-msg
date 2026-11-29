@@ -1,30 +1,34 @@
-#!/usr/bin/bash
-
+#!/usr/bin/env sh
 nvmrcPath=""
 
-if [[ -f "$(dirname "${BASH_SOURCE[0]}")/../.nvmrc)" ]]; then
-	nvmrcPath="$(dirname "${BASH_SOURCE[0]}")/../.nvmrc)"
-elif [[ -f ".nvmrc" ]]; then
+if [ -f "$(dirname "$0")/../.nvmrc)" ]; then
+	nvmrcPath="$(dirname "$0")/../.nvmrc)"
+elif [ -f ".nvmrc" ]; then
 	nvmrcPath=".nvmrc"
 fi
 
-if [[ "$nvmrcPath" == "" ]]; then
+if [ "$nvmrcPath" = "" ]; then
 	echo "unable to locate .nvmrc"
 fi
 
-nv=$(cat "$nvmrcPath" | grep -oP 'v[0-9]+.+')
+nv=$(cat "$nvmrcPath" | grep -oP 'v?[0-9]+.+')
+if [ -z "$nv" ]; then
+	echo "failed to parse $nvmrcPath"
+fi
+
 actualNv=$(node --version)
-if [[ "$actualNv" != "$nv" ]]; then
-	if [[ ! $(which nvm &>/dev/null) ]]; then
-		if [[ -f '/usr/share/nvm/init-nvm.sh' ]]; then
-			source /usr/share/nvm/init-nvm.sh
+if [ "$actualNv" != "$nv" ]; then
+	# `nvm` may be a function
+	if ! which nvm >/dev/null 2>&1; then
+		if [ -f '/usr/share/nvm/init-nvm.sh' ]; then
+			. /usr/share/nvm/init-nvm.sh
 		else
-			(echo 'You need NVM (Unix) or NVM-Windows 1.x to work with this project.')
+			echo 'You need NVM (Unix) or NVM-Windows 1.x to work with this project.'
 		fi
 	fi
 
-	nvm use &>/dev/null ||
+	nvm use >/dev/null 2>&1 ||
 		(nvm install && nvm use)
 fi
 
-yarn commitlint --edit $1
+yarn commitlint --edit "$1"
