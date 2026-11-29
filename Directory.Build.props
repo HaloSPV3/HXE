@@ -46,4 +46,29 @@
       <Output PropertyName="corepack_output" TaskParameter="ConsoleOutput" />
     </Exec>
   </Target>
+
+  <UsingTask TaskName="Directories_AnyEmpty" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll" >
+    <ParameterGroup>
+      <directories ParameterType="System.String[]" Required="true" />
+      <AreAnyEmpty Output="true" ParameterType="System.Boolean" />
+    </ParameterGroup>
+      <Task>
+        <Using Namespace="System.IO"/>
+        <Using Namespace="System.Linq"/>
+        <Code Type="Fragment" Language="cs"><![CDATA[
+          AreAnyEmpty = directories.Any(dir => Directory.GetFiles(dir, ".git").Length == 0);
+        ]]></Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="GitSubmoduleUpdateInit" BeforeTargets="Restore">
+    <Directories_AnyEmpty directories="$([System.IO.Directory]::GetDirectories('$(MSBuildThisFileDirectory)ext'))">
+      <Output PropertyName="AreAnyEmpty" TaskParameter="AreAnyEmpty"/>
+    </Directories_AnyEmpty>
+
+    <Exec Condition="$(AreAnyEmpty) == true"
+      Command="git submodule update --init --recursive" ConsoleToMsBuild="true">
+      <Output PropertyName="git_submodule_update_init_recursive_output" TaskParameter="ConsoleOutput" />
+    </Exec>
+  </Target>
 </Project>
