@@ -1222,26 +1222,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@semantic-release/release-notes-generator@npm:^15.0.0-beta.3":
-  version: 15.0.0-beta.3
-  resolution: "@semantic-release/release-notes-generator@npm:15.0.0-beta.3"
-  dependencies:
-    conventional-changelog-angular: "npm:^9.0.0"
-    conventional-changelog-conventionalcommits: "npm:^10.0.0"
-    conventional-changelog-writer: "npm:^9.0.0"
-    conventional-commits-filter: "npm:^6.0.0"
-    conventional-commits-parser: "npm:^7.0.0"
-    debug: "npm:^4.0.0"
-    import-from-esm: "npm:^2.0.0"
-    lodash-es: "npm:^4.17.21"
-    read-package-up: "npm:^11.0.0"
-  peerDependencies:
-    semantic-release: ">=20.1.0"
-  checksum: 10c0/c94be599cc841c2056daff970aacb4388f7c70986157ddd4133fdba230311742cb7514915460f0296e8dad2301db87af9d42d87c77c6f2a29f8e38d21fda3a92
-  languageName: node
-  linkType: hard
-
-"@semantic-release/release-notes-generator@npm:^15.0.0-beta.4":
+"@semantic-release/release-notes-generator@npm:^15.0.0-beta.3, @semantic-release/release-notes-generator@npm:^15.0.0-beta.4":
   version: 15.0.0-beta.4
   resolution: "@semantic-release/release-notes-generator@npm:15.0.0-beta.4"
   dependencies:
