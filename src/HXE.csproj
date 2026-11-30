@@ -108,9 +108,10 @@
     <PackageLicenseExpression>Zlib</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/HaloSPV3/HXE</PackageProjectUrl>
     <PackageReadmeFile>readme.md</PackageReadmeFile>
-    <PackageReleaseNotes Condition="Exists($(_changelogPath))">$([System.IO.File]::ReadAllText($(_changelogPath)).Substring(0, 2048))
-
-(TRUNCATED)</PackageReleaseNotes>
+    <!-- This file should be created and written by Semantic Release; It is not checked in -->
+    <PackageReleaseNotes Condition="Exists('$(RepoRoot)RELEASE-NOTES.md')">
+      $([System.IO.File]::ReadAllText('$(RepoRoot)RELEASE-NOTES.md'))
+    </PackageReleaseNotes>
     <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
     <PackageTags>Halo</PackageTags>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
