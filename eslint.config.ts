@@ -18,6 +18,6 @@ export default defineConfig(
     ],
   },
   {
-    ignores: ['**/.yarn/**', 'ext/'],
+    ignores: ['.tsout/', '**/.yarn/**', 'ext/'],
   },
 );
