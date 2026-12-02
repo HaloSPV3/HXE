@@ -1,3 +1,4 @@
+import { RuleConfigSeverity } from '@commitlint/types';
 import baseConfig from '@halospv3/hce.shared-config/commitlintConfig';
 
 const scopes = {
@@ -50,7 +51,7 @@ const config: import('@commitlint/types').UserConfig = {
   rules: {
     ...baseConfig.rules,
     'scope-enum': [
-      2,
+      RuleConfigSeverity.Error,
       'always',
       (Reflect.ownKeys(scopes)) as (keyof typeof scopes)[],
     ],
