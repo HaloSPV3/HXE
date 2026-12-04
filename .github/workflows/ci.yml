@@ -37,6 +37,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
+          cache: yarn # good until v6
           node-version-file: .nvmrc
       - run: yarn install --immutable
 
