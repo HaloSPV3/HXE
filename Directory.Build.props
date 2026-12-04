@@ -39,12 +39,7 @@
   <Import Project="$(HCESharedDir)dotnet/CleanupWpfTmp.targets" />
 
   <Target Name="YarnInstall" BeforeTargets="Restore" Condition="!Exists($(HCESharedDir))">
-    <Exec Command="corepack enable" ConsoleToMsBuild="true">
-      <Output PropertyName="corepack_output" TaskParameter="ConsoleOutput" />
-    </Exec>
-    <Exec Command="yarn install --immutable" ConsoleToMsBuild="true">
-      <Output PropertyName="corepack_output" TaskParameter="ConsoleOutput" />
-    </Exec>
+    <Exec Command="yarn install --immutable" ConsoleToMsBuild="true" />
   </Target>
 
   <UsingTask TaskName="Directories_AnyEmpty" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll" >
