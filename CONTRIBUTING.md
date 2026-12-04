@@ -39,8 +39,9 @@ All requirements are multi-platform...except NVM. Windows users have to use NVM-
 - [Git](https://git-scm.com)
 - [Microsoft .NET SDK](https://dotnet.microsoft.com) (LTS or Latest)
 - Version manager for Node.js e.g. [NVM (Linux, Mac)](https://github.com/nvm-sh/nvm/blob/master/README.md), [NVM-Windows 1.x (2.x is broken)](https://github.com/coreybutler/nvm-windows); [`nodenv`](https://github.com/nodenv/nodenv) may also work, but has not been tested.
-  - `nvm use`: Swaps out [Node.js](https://nodejs.org) to use the version defined in file://./.nvmrc. You may be prompted to install the version if it's missing.
-  - `corepack enable`: Yarn -  in the repo. Make sure
+  - `nvm install`: Swaps out [Node.js](https://nodejs.org) to use the version defined in file://./.nvmrc.
+  - [Yarn Switch](https://v6.yarnpkg.com/concepts/switch): JavaScript dependencies are managed via `yarn`. But which version? Previously, we used corepack for managing the Yarn version and selecting the correct version, but the Node.js TSC is [phasing Corepack out of Node.js](https://github.com/nodejs/TSC/pull/1697#issuecomment-2737093616). Yarn is superseding it with Yarn Switch.
+  - NOTE: We recommend using a script to run `cd .../HXE && nvm install && your-ide .`
 - [Powershell](https://docs.microsoft.com/powershell/scripting/install/installing-powershell) (>7.1; rec. >=7.2 for command completion)
 
 Normally, one would simply `git clone` this repository and get to work, but we can't make Git automatically set up guardrails like [commitlint](https://github.com/conventional-changelog/commitlint) to ensure automated semantic versioning, releases, and pull requests continue to function as intended.
