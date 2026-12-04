@@ -107,7 +107,10 @@ yarn
 ## How to Contribute
 
 Forked this repo via GitHub and git-cloned your fork? Add the `upstream` remote to work with our changes locally.
-`git remote add upstream https://github.com/HaloSPV3/HXE.git && git fetch --all --tags --recurse-submodules`.
+`git remote add upstream https://github.com/HaloSPV3/HXE.git && git fetch --all --recurse-submodules --tags --prune`.
+
+For convenience, the latter command can be aliased to `git frapt`.
+`git config set --global alias.frapt 'fetch --recurse-submodules --all --prune --tags'`
 
 Before submitting a Pull Request, `git fetch` the upstream branch you intend your changes to merge into (e.g. `git fetch upstream develop`), then `git rebase upstream develop` your branch onto the upstream branch. If there are any conflicts, you will be prompted to resolve them one commit at a time. After a successful rebase, you may need to `git push --force-with-lease` to overwrite your remote (GitHub) repository. In Visual Studio, this is toggled by a checkbox in the application's Options.
 
