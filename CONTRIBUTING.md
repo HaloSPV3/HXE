@@ -72,7 +72,7 @@ yarn
     - Features:
       - Allows recommending workspace extensions via config file in repository. We recommend quite a few. Some are required for the editor to work as intended with our repo.
       - Periodically auto-fetch Git refs
-      - Stage and commit selections (in Changes editor) or stage *individual changes* in the normal editor to commit later
+      - Stage and commit selections (in Changes editor) or stage _individual changes_ in the normal editor to commit later
   - **Visual Studio IDE**
     - Windows-exclusive
     - (Visual Studio 2022) Multi-platform: Mac, Windows
