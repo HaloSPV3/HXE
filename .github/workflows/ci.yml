@@ -5,8 +5,8 @@ on:
     # ignore release branches; See file://./release.yml#on.push.branches , file://./../../.releaserc.ts
     branches-ignore: [main, develop]
     paths-ignore:
-      - "**/*.md"
-      - "**/*.txt"
+      - '**/*.md'
+      - '**/*.txt'
   workflow_call:
 
 env:
