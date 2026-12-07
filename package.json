@@ -23,10 +23,10 @@
     "test": "dotnet test"
   },
   "devDependencies": {
-    "@commitlint/config-conventional": "^21.2.4",
-    "@commitlint/types": "^21.2.3",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@commitlint/types": "^21.3.0",
     "@dotenvx/dotenvx": "^2.38.2",
-    "@halospv3/hce.shared-config": "^4.0.0",
+    "@halospv3/hce.shared-config": "^4.2.0",
     "@semantic-release/changelog": "^8.0.0-beta.1",
     "@semantic-release/commit-analyzer": "^14.0.0-beta.5",
     "@semantic-release/exec": "^8.0.0-beta.1",
@@ -37,16 +37,16 @@
     "@tsconfig/node26": "^26.0.2",
     "@types/debug": "^4.1.13",
     "@types/node": "^26.6.11",
-    "@yarnpkg/sdks": "^3.3.1",
-    "commitlint": "^21.2.4",
+    "@yarnpkg/sdks": "^3.3.2",
+    "commitlint": "^21.3.0",
     "conventional-changelog-conventionalcommits": "^10.4.1",
-    "eslint": "^10.13.0",
+    "eslint": "^10.16.0",
     "eslint-plugin-unicorn": "^80.0.0",
     "husky": "^9.1.7",
     "jiti": "^2.7.0",
     "semantic-release": "^26.0.1",
     "semantic-release-export-data": "^1.2.0",
-    "typescript": "^6.0.3"
+    "typescript": "^7.0.2"
   },
   "packageManager": "yarn@4.19.0+sha512.2cb9e5a36f7f11f2bc6ff444830d87368d419e0d83b6a0fb6077d3e6fed0f476c9514dff4ba4d84b049bd34ef32954e550f264ad2fbbfebcba6c89e869530bba",
   "resolutions": {
